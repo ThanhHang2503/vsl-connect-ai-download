@@ -294,24 +294,33 @@
     downloadTop.appendChild(metaList);
 
     const ctaGroup = el("div", "cta-group");
-    if (pkg.releaseStatus === "live" && pkg.downloadUrl) {
-      const webLink = el("a", "btn-primary");
-      webLink.id = "primary-cta";
-      webLink.href = pkg.downloadUrl;
-      webLink.target = "_blank";
-      webLink.rel = "noopener noreferrer";
-      const iconBox = el("span", "btn-icon");
-      setSvg(iconBox, ICONS.external);
-      webLink.appendChild(iconBox);
-      webLink.appendChild(el("span", null, platform.ctaLabel));
-      ctaGroup.appendChild(webLink);
-      ctaGroup.appendChild(el("span", "cta-subnote", pkg.downloadUrl));
-    } else {
-      const btnText =
-        platform.id === "linux"
-          ? `Tải xuống ${pkg.id === "linux-targz" ? "TAR.GZ" : "AppImage"}`
-          : platform.ctaLabel;
+    const btnText =
+      platform.id === "linux"
+        ? `Tải xuống ${pkg.id === "linux-targz" ? "TAR.GZ" : "AppImage"}`
+        : platform.ctaLabel;
 
+    if (pkg.releaseStatus === "live" && pkg.downloadUrl) {
+      const actionLink = el("a", "btn-primary");
+      actionLink.id = "primary-cta";
+      actionLink.href = pkg.downloadUrl;
+      actionLink.target = "_blank";
+      actionLink.rel = "noopener noreferrer";
+      if (platform.id !== "web") {
+        actionLink.setAttribute("download", pkg.filename);
+      }
+      const iconBox = el("span", "btn-icon");
+      setSvg(iconBox, platform.id === "web" ? ICONS.external : ICONS.download);
+      actionLink.appendChild(iconBox);
+      actionLink.appendChild(el("span", null, btnText));
+      ctaGroup.appendChild(actionLink);
+      ctaGroup.appendChild(
+        el(
+          "span",
+          "cta-subnote",
+          platform.id === "web" ? pkg.downloadUrl : `GitHub Releases · ${pkg.filename}`
+        )
+      );
+    } else {
       const dlBtn = el("button", "btn-primary");
       dlBtn.type = "button";
       dlBtn.id = "primary-cta";
@@ -323,13 +332,11 @@
       dlBtn.addEventListener("click", () => {
         state.previewFeedbackVisible = true;
         renderPreviewFeedback(downloadBox);
-        announce("Liên kết tải xuống sẽ được kích hoạt sau khi phiên bản được phát hành.");
+        announce("Liên kết tải xuống hiện chưa khả dụng.");
       });
 
       ctaGroup.appendChild(dlBtn);
-      ctaGroup.appendChild(
-        el("span", "cta-subnote", "Trạng thái: Chờ phát hành GitHub Release (TASK 6.3)")
-      );
+      ctaGroup.appendChild(el("span", "cta-subnote", "Trạng thái: Chưa phát hành"));
     }
 
     downloadTop.appendChild(ctaGroup);

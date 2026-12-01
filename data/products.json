@@ -25,8 +25,8 @@
           "sizeMiB": "437.82 MiB",
           "sha256": "29dd461142b7842b96361a49b7e19c09e8a41d5cec1627fb33da2ee1472816de",
           "architecture": "Windows x86-64",
-          "releaseStatus": "pending_release",
-          "downloadUrl": "",
+          "releaseStatus": "live",
+          "downloadUrl": "https://github.com/ThanhHang2503/vsl-connect-ai-download/releases/download/download-center-v1.0.0/VSL_Connect_AI_Portable_win64.zip",
           "urlPlaceholder": "<WINDOWS_RELEASE_ASSET_URL>",
           "installSteps": [
             "Tải file VSL_Connect_AI_Portable_win64.zip.",
@@ -102,8 +102,8 @@
           "sizeMiB": "219.84 MiB",
           "sha256": "011a01dc4ad85bede35f7343b0dae905ee38d21d9bc59696d23d4753d4de17a1",
           "architecture": "Linux x86-64 (amd64 · glibc >= 2.28)",
-          "releaseStatus": "pending_release",
-          "downloadUrl": "",
+          "releaseStatus": "live",
+          "downloadUrl": "https://github.com/ThanhHang2503/vsl-connect-ai-download/releases/download/download-center-v1.0.0/VSL_Connect_AI_Linux_x86_64.AppImage",
           "urlPlaceholder": "<LINUX_APPIMAGE_RELEASE_ASSET_URL>",
           "installSteps": [
             "Tải file VSL_Connect_AI_Linux_x86_64.AppImage.",
@@ -154,8 +154,8 @@
           "sizeMiB": "226.22 MiB",
           "sha256": "ec33c9781bc4b741697bee6d9b1777f1d531c2b17c3514ae5063d2eadd09ee48",
           "architecture": "Linux x86-64 (amd64 · glibc >= 2.28 · Không cần FUSE)",
-          "releaseStatus": "pending_release",
-          "downloadUrl": "",
+          "releaseStatus": "live",
+          "downloadUrl": "https://github.com/ThanhHang2503/vsl-connect-ai-download/releases/download/download-center-v1.0.0/VSL_Connect_AI_Linux_x86_64.tar.gz",
           "urlPlaceholder": "<LINUX_TARGZ_RELEASE_ASSET_URL>",
           "installSteps": [
             "Tải file VSL_Connect_AI_Linux_x86_64.tar.gz.",
@@ -227,8 +227,8 @@
           "sizeMiB": "299.38 MiB",
           "sha256": "eecafe4c9d9fd3c2beb99f72daeec2cca1bbf67c7f8d41c1b758c75d8cf3be95",
           "architecture": "arm64-v8a · Android 8.0 (API 26)+",
-          "releaseStatus": "pending_release",
-          "downloadUrl": "",
+          "releaseStatus": "live",
+          "downloadUrl": "https://github.com/ThanhHang2503/vsl-connect-ai-download/releases/download/download-center-v1.0.0/VSL_Connect_AI.apk",
           "installSteps": [
             "Tải file APK (VSL_Connect_AI.apk) về điện thoại.",
             "Mở file APK trong trình quản lý tệp (Tệp / My Files).",
