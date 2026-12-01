@@ -1,0 +1,301 @@
+{
+  "project": {
+    "name": "VSL Connect AI",
+    "repositoryUrl": "https://github.com/ThanhHai151/SIGN_LANGUAGE",
+    "webAppUrl": "https://vsl-connect-ai.onrender.com/",
+    "qrStatus": "pending_task_6_4"
+  },
+  "platformsOrder": ["windows", "linux", "android", "web"],
+  "platforms": {
+    "windows": {
+      "id": "windows",
+      "tabLabel": "Windows",
+      "title": "VSL Connect AI Portable for Windows",
+      "version": null,
+      "versionBadgeType": null,
+      "statusLabel": null,
+      "description": "Phiên bản ứng dụng dành cho Windows, tích hợp sẵn môi trường AI. Giải nén và sử dụng mà không cần cài đặt Python, Node.js hoặc Docker.",
+      "ctaLabel": "Tải xuống cho Windows",
+      "packages": [
+        {
+          "id": "windows-portable-zip",
+          "label": "ZIP Portable",
+          "filename": "VSL_Connect_AI_Portable_win64.zip",
+          "sizeBytes": 459089208,
+          "sizeMiB": "437.82 MiB",
+          "sha256": "29dd461142b7842b96361a49b7e19c09e8a41d5cec1627fb33da2ee1472816de",
+          "architecture": "Windows x86-64",
+          "releaseStatus": "pending_release",
+          "downloadUrl": "",
+          "urlPlaceholder": "<WINDOWS_RELEASE_ASSET_URL>",
+          "installSteps": [
+            "Tải file VSL_Connect_AI_Portable_win64.zip.",
+            "Giải nén toàn bộ file vào một thư mục có quyền ghi (qua tar hoặc File Explorer → Extract All).",
+            "Mở thư mục VSL_Connect_AI_Portable vừa giải nén.",
+            "Chạy VSL_Connect_AI.exe.",
+            "Cho phép sử dụng camera trên trình duyệt cục bộ khi được yêu cầu."
+          ],
+          "installNotes": [
+            "Không cần cài Python.",
+            "Không cần cài Node.js.",
+            "Không cần cài Docker.",
+            "Không cần chạy Backend thủ công.",
+            "Không di chuyển riêng file VSL_Connect_AI.exe ra ngoài thư mục VSL_Connect_AI_Portable."
+          ],
+          "commands": {
+            "sectionTitle": "Tải bằng dòng lệnh",
+            "environmentLabel": "Windows — Command Prompt",
+            "steps": [
+              {
+                "label": "Bước 1 — Tải ứng dụng",
+                "commandTemplate": "curl.exe -fL \"{{URL_OR_PLACEHOLDER}}\" -o VSL_Connect_AI_Portable_win64.zip"
+              },
+              {
+                "label": "Bước 2 — Kiểm tra SHA-256",
+                "commandTemplate": "certutil -hashfile VSL_Connect_AI_Portable_win64.zip SHA256"
+              },
+              {
+                "label": "Bước 3 — Giải nén",
+                "commandTemplate": "tar -xf VSL_Connect_AI_Portable_win64.zip"
+              },
+              {
+                "label": "Bước 4 — Khởi chạy",
+                "commandTemplate": "cd VSL_Connect_AI_Portable\nVSL_Connect_AI.exe"
+              }
+            ],
+            "fallbackNote": "Nếu lệnh tar chưa có sẵn trên máy Windows của bạn, hãy nhấn chuột phải vào file ZIP và chọn Extract All... trong File Explorer."
+          }
+        }
+      ],
+      "requirements": [
+        "Windows 10 hoặc Windows 11 64-bit.",
+        "Bộ xử lý x86-64.",
+        "Microsoft Edge hoặc Google Chrome được khuyến nghị.",
+        "Webcam để sử dụng tính năng nhận diện ký hiệu.",
+        "Microphone nếu sử dụng chức năng nhập giọng nói (tùy chọn).",
+        "Dung lượng trống khuyến nghị từ 2 GB cho giải nén và bộ đệm video."
+      ],
+      "limitations": [
+        "Launcher VSL_Connect_AI.exe chưa được ký số Authenticode; Windows có thể hiển thị cảnh báo SmartScreen (chỉ chạy file từ nguồn tin cậy sau khi đã kiểm tra SHA-256; không tắt Windows Defender hoặc SmartScreen toàn hệ thống).",
+        "Không cung cấp file EXE đơn lẻ vì VSL_Connect_AI.exe phụ thuộc trực tiếp vào môi trường runtime và dữ liệu bên trong gói ZIP.",
+        "Webcam vật lý trên nhiều cấu hình Windows khác nhau và Microsoft Edge App Mode vẫn cần được kiểm thử thực tế thêm.",
+        "Bản Core không gộp sẵn kho video QIPEDC dung lượng lớn; xem video mới và Microphone Speech Recognition cần Internet."
+      ]
+    },
+    "linux": {
+      "id": "linux",
+      "tabLabel": "Linux",
+      "title": "VSL Connect AI for Linux",
+      "version": "1.0.0",
+      "versionBadgeType": "verified",
+      "statusLabel": null,
+      "description": "Phiên bản AI Core Offline dành cho Linux 64-bit, tích hợp sẵn môi trường thực thi. Không cần cài đặt Python, Node.js hoặc Docker.",
+      "ctaLabel": "Tải xuống cho Linux",
+      "defaultFormatId": "linux-appimage",
+      "packages": [
+        {
+          "id": "linux-appimage",
+          "label": "AppImage — Khuyến nghị",
+          "shortLabel": "AppImage (Khuyến nghị)",
+          "filename": "VSL_Connect_AI_Linux_x86_64.AppImage",
+          "sizeBytes": 230521336,
+          "sizeMiB": "219.84 MiB",
+          "sha256": "011a01dc4ad85bede35f7343b0dae905ee38d21d9bc59696d23d4753d4de17a1",
+          "architecture": "Linux x86-64 (amd64 · glibc >= 2.28)",
+          "releaseStatus": "pending_release",
+          "downloadUrl": "",
+          "urlPlaceholder": "<LINUX_APPIMAGE_RELEASE_ASSET_URL>",
+          "installSteps": [
+            "Tải file VSL_Connect_AI_Linux_x86_64.AppImage.",
+            "Kiểm tra mã SHA-256 bằng sha256sum.",
+            "Cấp quyền thực thi cho file (chmod +x).",
+            "Chạy trực tiếp file AppImage (không chạy dưới quyền root/sudo).",
+            "Cho phép quyền sử dụng camera cho http://127.0.0.1:18765 khi trình duyệt yêu cầu."
+          ],
+          "installNotes": [
+            "Không cần cài Python, Node.js hoặc Docker.",
+            "AppImage được giữ ở chế độ chỉ đọc; dữ liệu người dùng được tách riêng theo chuẩn XDG (~/.local/share/vsl-connect-ai/).",
+            "Nếu hệ thống không hỗ trợ FUSE (thiếu libfuse2/libfuse2t64), dùng cờ --appimage-extract-and-run hoặc chuyển sang gói TAR.GZ."
+          ],
+          "commands": {
+            "sectionTitle": "Tải bằng dòng lệnh",
+            "environmentLabel": "Linux — Terminal (AppImage)",
+            "steps": [
+              {
+                "label": "Bước 1 — Tải ứng dụng",
+                "commandTemplate": "curl -fL \"{{URL_OR_PLACEHOLDER}}\" \\\n  -o VSL_Connect_AI_Linux_x86_64.AppImage"
+              },
+              {
+                "label": "Bước 2 — Kiểm tra SHA-256",
+                "commandTemplate": "sha256sum VSL_Connect_AI_Linux_x86_64.AppImage"
+              },
+              {
+                "label": "Bước 3 — Cấp quyền thực thi",
+                "commandTemplate": "chmod +x VSL_Connect_AI_Linux_x86_64.AppImage"
+              },
+              {
+                "label": "Bước 4 — Khởi chạy",
+                "commandTemplate": "./VSL_Connect_AI_Linux_x86_64.AppImage"
+              },
+              {
+                "label": "Dự phòng khi hệ thống thiếu FUSE",
+                "commandTemplate": "./VSL_Connect_AI_Linux_x86_64.AppImage --appimage-extract-and-run",
+                "note": "Trong trường hợp hệ thống không hỗ trợ FUSE, bạn có thể sử dụng chế độ giải nén và chạy trực tiếp hoặc tải bản TAR.GZ."
+              }
+            ]
+          }
+        },
+        {
+          "id": "linux-targz",
+          "label": "TAR.GZ — Bản dự phòng",
+          "shortLabel": "TAR.GZ (Dự phòng)",
+          "filename": "VSL_Connect_AI_Linux_x86_64.tar.gz",
+          "sizeBytes": 237208355,
+          "sizeMiB": "226.22 MiB",
+          "sha256": "ec33c9781bc4b741697bee6d9b1777f1d531c2b17c3514ae5063d2eadd09ee48",
+          "architecture": "Linux x86-64 (amd64 · glibc >= 2.28 · Không cần FUSE)",
+          "releaseStatus": "pending_release",
+          "downloadUrl": "",
+          "urlPlaceholder": "<LINUX_TARGZ_RELEASE_ASSET_URL>",
+          "installSteps": [
+            "Tải file VSL_Connect_AI_Linux_x86_64.tar.gz.",
+            "Kiểm tra mã SHA-256 bằng sha256sum.",
+            "Giải nén gói tar.gz vào một thư mục làm việc của người dùng.",
+            "Khởi chạy trực tiếp tệp ./VSL_Connect_AI.AppDir/AppRun (không cần quyền root/sudo).",
+            "Cho phép sử dụng camera trên trình duyệt cục bộ khi được yêu cầu."
+          ],
+          "installNotes": [
+            "Không phụ thuộc FUSE (libfuse2), phù hợp cho môi trường không gắn được AppImage trực tiếp.",
+            "Bên trong chứa nguyên vẹn payload giống 100% với bản AppImage."
+          ],
+          "commands": {
+            "sectionTitle": "Tải bằng dòng lệnh",
+            "environmentLabel": "Linux — Terminal (TAR.GZ)",
+            "steps": [
+              {
+                "label": "Bước 1 — Tải ứng dụng",
+                "commandTemplate": "curl -fL \"{{URL_OR_PLACEHOLDER}}\" \\\n  -o VSL_Connect_AI_Linux_x86_64.tar.gz"
+              },
+              {
+                "label": "Bước 2 — Kiểm tra SHA-256",
+                "commandTemplate": "sha256sum VSL_Connect_AI_Linux_x86_64.tar.gz"
+              },
+              {
+                "label": "Bước 3 — Giải nén",
+                "commandTemplate": "tar -xzf VSL_Connect_AI_Linux_x86_64.tar.gz"
+              },
+              {
+                "label": "Bước 4 — Khởi chạy",
+                "commandTemplate": "./VSL_Connect_AI.AppDir/AppRun"
+              }
+            ]
+          }
+        }
+      ],
+      "requirements": [
+        "Linux x86-64 (amd64).",
+        "glibc từ 2.28 trở lên và thư viện hệ thống đáp ứng native runtime.",
+        "Ưu tiên Ubuntu 22.04 hoặc Ubuntu 24.04 (Ubuntu 20.04, 22.04 và 24.04 đã được kiểm thử ở mức container offline; chưa nghiệm thu đầy đủ trên Linux Desktop vật lý).",
+        "Trình duyệt tương thích đã cài trên máy: Google Chrome, Chromium, Microsoft Edge, Brave hoặc Firefox.",
+        "Webcam tương thích trên Linux (V4L2 / PipeWire).",
+        "Dung lượng trống khuyến nghị từ 1 GB."
+      ],
+      "limitations": [
+        "Gói AppImage và TAR.GZ chưa ký số GPG/PGP; luôn đối chiếu SHA-256 trước khi chạy.",
+        "Các bản phân phối khác như Debian, Fedora, Linux Mint hoặc Arch/Manjaro chưa được kiểm thử.",
+        "Kiểm thử thực tế trên Linux Desktop vật lý (FUSE mount, webcam thật, X11/Wayland, âm thanh tiếng Việt qua speech-dispatcher/espeak-ng) hiện vẫn ở trạng thái chờ nghiệm thu thủ công.",
+        "Luyện tập QIPEDC offline cố định 21 mẫu đóng gói sẵn; video QIPEDC chưa cache và Web Speech STT (trên Chrome) cần kết nối Internet."
+      ]
+    },
+    "android": {
+      "id": "android",
+      "tabLabel": "Android",
+      "title": "VSL Connect AI for Android",
+      "version": "1.0.0",
+      "versionBadgeType": "trial",
+      "statusLabel": "Bản thử nghiệm",
+      "description": "Phiên bản thử nghiệm dành cho điện thoại Android, hỗ trợ nhận diện và chuyển đổi ngôn ngữ ký hiệu Việt Nam trực tiếp trên thiết bị.",
+      "ctaLabel": "Tải APK thử nghiệm",
+      "trialNotice": "Đây là phiên bản thử nghiệm và chưa được kiểm thử đầy đủ trên nhiều dòng điện thoại. Một số chức năng có thể chưa hoạt động ổn định trên thiết bị của bạn. Phiên bản hiện tại chưa bảo đảm tương thích với thiết bị sử dụng kích thước trang bộ nhớ 16 KB.",
+      "packages": [
+        {
+          "id": "android-apk-arm64",
+          "label": "APK Thử nghiệm",
+          "filename": "VSL_Connect_AI.apk",
+          "packageId": "com.vslconnect.ai",
+          "sizeBytes": 313923402,
+          "sizeMiB": "299.38 MiB",
+          "sha256": "eecafe4c9d9fd3c2beb99f72daeec2cca1bbf67c7f8d41c1b758c75d8cf3be95",
+          "architecture": "arm64-v8a · Android 8.0 (API 26)+",
+          "releaseStatus": "pending_release",
+          "downloadUrl": "",
+          "installSteps": [
+            "Tải file APK (VSL_Connect_AI.apk) về điện thoại.",
+            "Mở file APK trong trình quản lý tệp (Tệp / My Files).",
+            "Cho phép cài đặt từ nguồn này cho trình quản lý tệp nếu hệ thống Android yêu cầu.",
+            "Hoàn tất cài đặt (đảm bảo máy còn đủ bộ nhớ trống).",
+            "Mở VSL Connect AI, đợi đồng bộ dữ liệu cục bộ xong và cấp quyền camera."
+          ],
+          "installNotes": [
+            "Bản thử nghiệm nội bộ sử dụng khóa ký kiểm thử (debug / internal testing key, chưa phát hành trên Google Play)."
+          ]
+        }
+      ],
+      "requirements": [
+        "Android 8.0 (API 26) trở lên (chưa bảo đảm tương thích mọi thiết bị Android 8.0+).",
+        "Bộ xử lý ARM64 (arm64-v8a).",
+        "Dung lượng trống khuyến nghị từ 1 GB cho cài đặt và giải nén dữ liệu cục bộ.",
+        "Android System WebView được bật và cập nhật mới.",
+        "Camera hoạt động để nhận diện ký hiệu.",
+        "Microphone nếu sử dụng chức năng nhập giọng nói (tùy chọn)."
+      ],
+      "limitations": [
+        "Hạn chế Memory Page Size 16 KB: Thư viện NumPy trong gói hiện căn lề 4 KB, chưa bảo đảm tương thích trên các thiết bị Android 15+ chạy chế độ kích thước trang bộ nhớ 16 KB.",
+        "Ứng dụng sử dụng khóa ký debug / internal testing, không thay thế bản ký Release phát hành công khai.",
+        "WebView đời rất cũ không hỗ trợ WEB_MESSAGE_LISTENER sẽ dùng fallback bridge có giới hạn phạm vi nguồn.",
+        "Không kèm sẵn kho video mẫu QIPEDC dung lượng lớn; luyện tập offline cố định 21 mẫu đóng gói sẵn."
+      ]
+    },
+    "web": {
+      "id": "web",
+      "tabLabel": "Web",
+      "title": "VSL Connect AI Web",
+      "version": null,
+      "versionBadgeType": "online",
+      "statusLabel": "Trực tuyến",
+      "description": "Trải nghiệm hệ thống nhận diện và chuyển đổi ngôn ngữ ký hiệu Việt Nam trực tuyến ngay trên trình duyệt mà không cần cài đặt ứng dụng.",
+      "ctaLabel": "Truy cập Web",
+      "packages": [
+        {
+          "id": "web-render-live",
+          "label": "Web App",
+          "filename": "Trình duyệt trực tuyến",
+          "packageId": null,
+          "sizeBytes": null,
+          "sizeMiB": "Không cần cài đặt",
+          "sha256": null,
+          "architecture": "Mọi trình duyệt hỗ trợ WebAssembly & WebGL",
+          "releaseStatus": "live",
+          "downloadUrl": "https://vsl-connect-ai.onrender.com/",
+          "installSteps": [],
+          "installNotes": []
+        }
+      ],
+      "performanceNotice": {
+        "title": "Lưu ý về hiệu năng",
+        "body": "Hiện tại, hệ thống được triển khai trên nền tảng Render với gói lưu trữ miễn phí. Do giới hạn tài nguyên máy chủ, thời gian khởi động, tốc độ phản hồi và hiệu năng xử lý có thể bị ảnh hưởng, đặc biệt khi có nhiều người truy cập đồng thời.",
+        "suggestion": "Bạn có thể lựa chọn phiên bản ứng dụng phù hợp với thiết bị để sử dụng các chức năng AI Core trực tiếp trên máy."
+      },
+      "requirements": [
+        "Trình duyệt hiện đại (Google Chrome, Microsoft Edge, Firefox hoặc Safari cập nhật).",
+        "Kết nối Internet ổn định.",
+        "Hỗ trợ WebAssembly và WebGL.",
+        "Camera nếu sử dụng tính năng nhận diện ký hiệu.",
+        "Microphone nếu sử dụng chức năng giọng nói (tùy chọn)."
+      ],
+      "limitations": [
+        "Hoạt động trực tuyến qua máy chủ Render Free (có thể mất thời gian khởi động lại khi máy chủ đang ngủ)."
+      ]
+    }
+  }
+}

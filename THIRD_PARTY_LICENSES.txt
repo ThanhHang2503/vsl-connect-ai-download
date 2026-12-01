@@ -1,0 +1,12 @@
+VSL Connect AI Download Center — Third-Party Licenses
+======================================================
+
+1. Outfit & Plus Jakarta Sans Web Fonts (assets/fonts/*.woff2):
+   License: SIL Open Font License 1.1 (OFL-1.1)
+
+2. Static HTML/CSS/JavaScript & Icons (index.html, css/, js/, assets/icons/):
+   Project static Download Center assets for VSL Connect AI.
+   Main source repository: https://github.com/ThanhHai151/SIGN_LANGUAGE
+
+Note: Application binaries & domain datasets (QIPEDC, Mixamo Avatar, AI models)
+are NOT hosted in this repository (Option A: Download Center UI live, binaries pending).
